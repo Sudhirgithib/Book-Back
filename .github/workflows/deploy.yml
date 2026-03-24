@@ -2,20 +2,19 @@ name: Deploy Backend to EC2
 
 on:
   push:
-    branches:
-      - main
 
 jobs:
   deploy:
     runs-on: self-hosted
+
     steps:
-      - name: Pull and build code
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Build and run Docker
         run: |
-          cd /usr/bin/Book/Book-Back
-          git pull origin main
           docker stop bookworm-backend || true
           docker rm bookworm-backend || true
           docker rmi book-backend || true
           docker build -t book-backend .
           docker run -d --name bookworm-backend -p 8000:8000 book-backend
-
